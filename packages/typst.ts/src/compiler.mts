@@ -544,7 +544,10 @@ class TypstCompilerDriver implements TypstCompiler {
         return;
       }
       resolve(
-        world.get_artifact(options.format || 'vector', getDiagnosticsArg(options.diagnostics)),
+        world.get_artifact(
+          getFormatArgInWorld(options.format || 'vector'),
+          getDiagnosticsArg(options.diagnostics),
+        ),
       );
     });
   }
@@ -654,5 +657,18 @@ function getDiagnosticsArg(diagnostics: string | undefined): number {
     case 'full':
     default:
       return 3;
+  }
+}
+
+function getFormatArgInWorld(format: string) {
+  switch (format) {
+    case 'vector':
+      return 0;
+    case 'pdf':
+      return 1;
+    case '_dummy':
+      return 2;
+    default:
+      throw new Error('Unsupported format: ' + format);
   }
 }
